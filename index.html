@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>らんらんのイラスト帳</title>
+<meta name="description" content="Twitch のチャンネルポイント「AIイラストをおねがい」から生まれた絵のアルバム。">
+<meta property="og:title" content="らんらんのイラスト帳">
+<meta property="og:description" content="チャンネルポイントの「AIイラストをおねがい」から生まれた絵のアルバム。">
+<meta name="theme-color" content="#ff6fae">
+<link rel="icon" href="assets/icon.svg?v=519f647abee4" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=519f647abee4">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#/" aria-label="らんらんのイラスト帳 トップ">
+      <img class="logo-mark" src="assets/icon.svg?v=519f647abee4" alt="" width="40" height="40">
+      <span class="logo-words"><b>RANRAN</b><small>ILLUSTRATIONS</small></span>
+    </a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="#/" data-nav="day"><i data-icon="gallery"></i><span>日別一覧</span></a>
+      <a href="#/ranking" data-nav="ranking"><i data-icon="trophy"></i><span>ランキング</span></a>
+      <a href="#/favorites" data-nav="favorites"><i data-icon="heart"></i><span>お気に入り</span></a>
+    </nav>
+    <a class="live" id="live" href="https://www.twitch.tv/" target="_blank" rel="noopener"><i data-icon="tv"></i><span>配信を見る</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-words">
+      <p class="hero-label"><i data-icon="sparkle"></i><span id="hero-label">RANRAN'S DRAWING ALBUM</span></p>
+      <h1 id="hero-title">らんらんのイラスト帳</h1>
+      <p class="hero-sub" id="hero-sub">チャンネルポイントの「AIイラストをおねがい」から生まれた絵のアルバム。</p>
+      <p class="hero-count" id="hero-count"></p>
+    </div>
+    <div class="hero-pics" id="hero-pics" aria-hidden="true"></div>
+  </section>
+  <div id="view" aria-live="polite"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>絵は、視聴者さんのおねがいの文から ChatGPT で描いたものです。依頼は Twitch のチャンネルポイントから。</p>
+    <p id="updated"></p>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="絵を大きく見る">
+  <div class="v-back" data-close></div>
+  <div class="v-box">
+    <button class="v-btn v-close" type="button" data-close aria-label="閉じる"><i data-icon="close"></i></button>
+    <button class="v-btn v-prev" type="button" aria-label="前の絵"><i data-icon="left"></i></button>
+    <button class="v-btn v-next" type="button" aria-label="次の絵"><i data-icon="right"></i></button>
+    <figure class="v-fig"><img class="v-img" alt=""><div class="v-wait" hidden></div></figure>
+    <aside class="v-info">
+      <p class="v-who"><i data-icon="user"></i><span></span></p>
+      <p class="v-when"></p>
+      <p class="v-text"></p>
+      <div class="v-actions">
+        <button class="pill v-fav" type="button"><i data-icon="heart"></i><span>お気に入り</span></button>
+        <button class="pill v-copy" type="button"><i data-icon="link"></i><span>リンクをコピー</span></button>
+        <a class="pill v-save" download><i data-icon="download"></i><span>保存</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="assets/app.js?v=519f647abee4"></script>
+</body>
+</html>
