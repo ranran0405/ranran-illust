@@ -255,8 +255,14 @@
   function openViewer(id, day) {
     clearTimeout(state.waitTimer);
     const viewer = $('#viewer');
-    const list = visibleItems();
-    const at = list.findIndex((x) => x.id === id);
+    let list = visibleItems();
+    let at = list.findIndex((x) => x.id === id);
+    if (at < 0 && state.query && state.list.some((x) => x.id === id)) {
+      state.query = ''; // さがしている言葉に合わない絵（上の3枚の写真など）を開いた → さがすのをやめて、ふつうに出す
+      drawList(day);
+      list = visibleItems();
+      at = list.findIndex((x) => x.id === id);
+    }
     viewer.hidden = false;
     document.body.style.overflow = 'hidden';
     const img = $('.v-img');
