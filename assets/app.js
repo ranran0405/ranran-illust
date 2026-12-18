@@ -98,7 +98,9 @@
   function shiftDay(day, n) { return new Date(Date.parse(day + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
   function monthDay(day) { const [, m, d] = day.split('-'); return `${+m}月${+d}日`; }
   function slashDay(day) { return day.replaceAll('-', ' / '); }
-  function dayOfId(id) { const m = /^(\d{4})(\d{2})(\d{2})-/.exec(id || ''); return m ? `${m[1]}-${m[2]}-${m[3]}` : ''; }
+  function dayOfId(id) { const m = /^(\d{4})(\d{2})(\d{2})-/.exec(id || ''); return m && realDay(`${m[1]}-${m[2]}-${m[3]}`) ? `${m[1]}-${m[2]}-${m[3]}` : ''; }
+  // 本当にある日付か（#/day/2026-13-45 のようなリンクで、ページが止まらないように）
+  function realDay(day) { const t = Date.parse(day + 'T00:00:00Z'); return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === day; }
   function countOf(day) { const found = state.index.days.find((x) => x.d === day); return found ? found.n : 0; }
   function isNew(item) { return item.at && Date.now() - Date.parse(item.at) < NEW_MINUTES * 60000; }
 
@@ -368,18 +370,24 @@
     const hash = location.hash || '#/';
     document.querySelectorAll('.pop').forEach((p) => { p.hidden = true; });
     let nav = 'day';
+    let id = '';
     if (hash.startsWith('#/p/')) {
-      const id = decodeURIComponent(hash.slice(4));
+      try { id = decodeURIComponent(hash.slice(4)); } catch (e) { id = ''; } // こわれたリンク（%E0 など）
+    }
+    if (id && dayOfId(id)) {
       const day = dayOfId(id);
       if (!$('#grid') || !state.list.some((x) => x.id === id)) await showDay(day, id);
       else openViewer(id, day);
+    } else if (hash.startsWith('#/p/')) {
+      if (!$('#viewer').hidden) closeViewer();
+      await showDay(''); // 絵の番号の形ではない → 今日の一覧（4分も「用意しています」と待たない）
     } else {
       if (!$('#viewer').hidden) closeViewer();
       if (hash.startsWith('#/ranking')) { nav = 'ranking'; await showRanking(hash === '#/ranking/all' ? 'all' : 'month'); }
       else if (hash.startsWith('#/favorites')) { nav = 'favorites'; showFavorites(); }
       else {
         const m = /^#\/day\/(\d{4}-\d{2}-\d{2})$/.exec(hash);
-        await showDay(m ? m[1] : '');
+        await showDay(m && realDay(m[1]) ? m[1] : '');
       }
     }
     document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('on', a.dataset.nav === nav));
